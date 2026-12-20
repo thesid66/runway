@@ -1,0 +1,28 @@
+{
+  "name": "runway-local",
+  "productName": "Runway",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "Your local projects, ready to run.",
+  "main": "dist/main.cjs",
+  "scripts": {
+    "build": "tsc --noEmit && node scripts/build.mjs && vite build",
+    "dev": "npm run build && electron .",
+    "start": "electron .",
+    "typecheck": "tsc --noEmit",
+    "test": "tsx --test tests/catalog.test.ts tests/runner.test.ts tests/runtime.test.ts",
+    "test:desktop": "node --test tests/electron.test.cjs",
+    "test:packaged": "node --test tests/packaged.test.cjs",
+    "package": "npm run build && node scripts/package.mjs"
+  },
+  "devDependencies": {
+    "@types/node": "^26.6.12",
+    "electron": "^45.7.0",
+    "esbuild": "^0.28.2",
+    "playwright": "^1.66.0",
+    "tsx": "^4.23.16",
+    "typescript": "^7.0.2",
+    "vite": "^8.4.4"
+  }
+}

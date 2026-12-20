@@ -1,0 +1,20 @@
+const {chromium}=require('playwright');
+const {writeFile}=require('node:fs/promises');
+const path=require('node:path');
+(async()=>{
+  const browser=await chromium.connectOverCDP('http://127.0.0.1:9333');
+  const page=browser.contexts()[0].pages().find(p=>p.url().includes('index.html'));
+  await page.reload();
+  await page.waitForSelector('#script-picker');
+  await page.screenshot({path:path.resolve('test-results/refined-projects.png')});
+  const metrics=await page.evaluate(()=>({viewport:[innerWidth,innerHeight],overflow:document.documentElement.scrollWidth>innerWidth,fonts:[...document.querySelectorAll('.project-text strong,.project-text>span,.button,.launch-hint')].map(n=>({text:n.textContent,size:getComputedStyle(n).fontSize})),runs:window.runway.snapshot().then(s=>s.runs.length)}));
+  await writeFile('test-results/refined-metrics.json',JSON.stringify(metrics,null,2));
+  await page.getByRole('searchbox',{name:'Search projects'}).fill('no matching project');
+  await page.screenshot({path:path.resolve('test-results/refined-search.png')});
+  await page.getByRole('button',{name:'Clear search',exact:true}).click();
+  await page.getByRole('button',{name:'Manage locations'}).click();
+  await page.screenshot({path:path.resolve('test-results/refined-locations.png')});
+  await page.keyboard.press('Escape');
+  console.log('Captured refined projects, search and locations. No commands executed.');
+  process.exit(0);
+})().catch(error=>{console.error(error);process.exit(1)});
