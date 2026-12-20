@@ -17,7 +17,7 @@ test(`portable Windows executable runs installed ${manager} and stops fixture se
   let desktop;
   let port;
   try {
-    desktop = await electron.launch({ executablePath:path.resolve('release/Runway/Runway.exe'), args:[`--user-data-dir=${data}`] });
+    desktop = await electron.launch({ executablePath:path.resolve(process.env.RUNWAY_EXECUTABLE || 'release/Runway/Runway.exe'), args:[`--user-data-dir=${data}`] });
     const page = await desktop.firstWindow();
     const info = await desktop.evaluate(({app})=>({packaged:app.isPackaged,data:app.getPath('userData'),path:app.getAppPath()}));
     assert.equal(info.packaged,true);

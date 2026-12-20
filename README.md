@@ -4,7 +4,11 @@ A personal Windows desktop app for finding local Node.js projects and running th
 
 ## Open the pilot
 
-Build the portable app with `npm install` followed by `npm run package`, then double-click `release/Runway/Runway.exe` or the root `Runway.cmd` launcher. Keep the entire `Runway` folder together; the executable needs its neighbouring files. No administrator access is required. Generated executables are excluded from the source repository.
+[Download Runway v0.1.0 for Windows x64](https://github.com/thesid66/runway/releases/download/v0.1.0/Runway-0.1.0-windows-x64.zip), choose **Extract All**, then open the extracted `Runway` folder and double-click `Runway.exe`. Keep the whole folder together; the executable needs its neighbouring files. No source build or administrator access is required to open the app. Node.js and the project's package manager are required to run project commands.
+
+Release notes and checksums: [v0.1.0 Windows pilot](https://github.com/thesid66/runway/releases/tag/v0.1.0).
+
+To build from source instead, run `npm install` followed by `npm run package`, then open `release/Runway/Runway.exe` or the root `Runway.cmd` launcher. Generated executables are excluded from the source repository.
 
 1. Select **Add location**. Select one or several folders containing your projects. Add more locations whenever needed.
 2. Select a project, choose its usual script and press **Run project**. Your script choice is remembered. Expand **Other scripts** for additional commands.

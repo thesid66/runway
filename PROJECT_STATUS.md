@@ -38,3 +38,6 @@ Reported pnpm launch failure came from lookup assuming `pnpm.cjs` and `node_modu
 
 ## Source repository
 Initial source upload targets `https://github.com/thesid66/runway` on `main`. Dependencies, generated executables, test artifacts, local environment files and assistant metadata are excluded. Install/build instructions are in README.md. Historical implementation notes above describe the initial pre-Git work; local review artifacts are not part of the repository.
+
+## Windows pilot release v0.1.0
+Portable Windows x64 ZIP and SHA-256 checksum prepared for `https://github.com/thesid66/runway/releases/tag/v0.1.0`. Fresh runtime/app staging preserves the running local app. PE header verifies x64. Archive independently audited for complete runtime/UI/license files and absence of personal data. The ZIP was extracted to a path containing spaces; its actual executable passed both npm and pnpm HTTP/start/quit/port-release tests. Packaged tests accept `RUNWAY_EXECUTABLE` to reproduce this check against a specific executable. Download/extract/run instructions and requirements are documented in README and release notes. The pilot has not been separately code-signed.
