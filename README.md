@@ -1,6 +1,9 @@
 # Runway
 
-Run local Node.js project scripts from one Windows app.
+[![Windows x64 pre-release](https://img.shields.io/badge/Windows_x64-v0.1.0_pre--release-c2b5f4)](https://github.com/thesid66/runway/releases/tag/v0.1.0)
+[![MIT License](https://img.shields.io/badge/license-MIT-94d7b4)](LICENSE)
+
+Run npm and pnpm scripts across local Node.js projects from one Windows app. Start your frontend and API side by side, follow live output, and restart either one without switching terminal tabs.
 
 ## Download
 
@@ -9,6 +12,8 @@ Run local Node.js project scripts from one Windows app.
 [Release notes](https://github.com/thesid66/runway/releases/tag/v0.1.0) · [Checksum](https://github.com/thesid66/runway/releases/download/v0.1.0/SHA256SUMS.txt) · [All releases](https://github.com/thesid66/runway/releases)
 
 **Extract All → open Runway folder → run Runway.exe.** Keep all extracted files together. No installation or source build required.
+
+![Runway showing multiple projects running together and live script output](docs/runway.png)
 
 ## Requirements
 
@@ -45,6 +50,13 @@ Detection: `packageManager` declaration → pnpm/Yarn lockfile → npm default. 
 1. **Add location:** select your project folders.
 2. Select a project and script → **Run project**.
 3. Check **Output**; use **Open local URL**, **Stop**, or **Restart**.
+
+<details>
+<summary>See the project picker and script controls</summary>
+
+![Runway project list and script selection before starting a command](docs/projects.png)
+
+</details>
 
 **Ctrl+K:** search. **Star:** favourite. **Rescan:** refresh projects/scripts. Removing a location does not delete files or stop commands.
 
@@ -97,3 +109,9 @@ npm run dev
 Quit the packaged app before rebuilding. If Electron is missing after installation, run `node node_modules/electron/install.js`.
 
 </details>
+
+## Feedback and licence
+
+[Report a bug or suggest a feature](https://github.com/thesid66/runway/issues/new). For bugs, include your Windows, Node.js and package manager versions, steps to reproduce, and relevant output with secrets removed.
+
+Released under the [MIT License](LICENSE).
