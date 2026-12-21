@@ -13,7 +13,18 @@ Run npm and pnpm scripts across local Node.js projects from one Windows app. Sta
 
 **Extract All → open Runway folder → run Runway.exe.** Keep all extracted files together. No installation or source build required.
 
+## Runway in action
+
+Watch the API and storefront start together, then see the API restart while the storefront keeps running (21 seconds, silent).
+
+https://github.com/user-attachments/assets/b78e485d-15e4-40e0-a6eb-2fbf08c3d707
+
+<details>
+<summary>View a screenshot of both projects running</summary>
+
 ![Runway showing multiple projects running together and live script output](docs/runway.png)
+
+</details>
 
 ## Requirements
 
