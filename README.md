@@ -1,6 +1,7 @@
 # Runway
 
 [![Windows x64 pre-release](https://img.shields.io/badge/Windows_x64-v0.1.0_pre--release-c2b5f4)](https://github.com/thesid66/runway/releases/tag/v0.1.0)
+[![Downloads](https://img.shields.io/github/downloads/thesid66/runway/total)](https://github.com/thesid66/runway/releases)
 [![MIT License](https://img.shields.io/badge/license-MIT-94d7b4)](LICENSE)
 
 Run npm and pnpm scripts across local Node.js projects from one Windows app. Start your frontend and API side by side, follow live output, and restart either one without switching terminal tabs.
